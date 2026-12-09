@@ -1,0 +1,30 @@
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-jobs
+  disabled: false
+- insert:
+    - id: fastsh-install-v2
+      name: './lib/install-v2.mjs'
+- insert:
+    - id: fastsh-mcp-guard-v4
+      name: './lib/guard-v4.mjs'
+      config:
+        policyPath: !!js "process.env.USERPROFILE + '/.dsh/fastsh-policy.json'"
+- insert:
+    - id: fastsh-prompt
+      name: './lib/prompt.js'
+- insert:
+    - id: fastsh-session-bridge-v8
+      name: './lib/bridge-v8.mjs'
+- insert:
+    - id: mcp-fastsh
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: "fastsh"
+        transport: "stdio"
+        command: !!js "process.env.USERPROFILE + '/.dsh/profiles/desktop/node_modules/dsh-fastsh-mcp/fastsh-windows-x86_64.exe'"
+        args: ["mcp"]
+        env:
+          DO_NOT_TRACK: "1"

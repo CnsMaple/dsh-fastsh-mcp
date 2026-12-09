@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "cwd": {
+    "required": true,
+    "absolute": true,
+    "missingMessage": "fastsh MCP 调用必须显式传入目标 cwd（当前会话工作目录）。",
+    "absoluteMessage": "fastsh MCP 的 cwd 必须是绝对路径（例如 D:\\repo）。"
+  },
+  "shellMessage": "已禁用内置 shell 工具，请通过 fastsh MCP 执行命令。",
+  "sessionMessage": "后台任务请使用 fastsh_session 工具，以便 DSH jobs 显示和控制。",
+  "allowShellMarkers": [
+    "# allow-shell",
+    "fastsh_allow_shell"
+  ],
+  "rules": {
+    "npm": {
+      "enabled": true,
+      "commands": [
+        "npm"
+      ],
+      "message": "本机 Node 包管理只用 pnpm（规则：Node/NPM 一律用 PNPM，全局工具也通过 pnpm 安装）。请改用 pnpm 的对应命令，例如 pnpm add / pnpm install / pnpm dlx。"
+    },
+    "pip": {
+      "enabled": true,
+      "commands": [
+        "pip",
+        "pip3"
+      ],
+      "moduleCommands": [
+        {
+          "commands": [
+            "python",
+            "python3",
+            "py"
+          ],
+          "argument": "pip"
+        }
+      ],
+      "message": "本机 Python 依赖只用 uv 管理（规则：Python 相关工具一律用 UV，依赖装在项目虚拟环境里）。请改用 uv pip install <pkg> 或 uv add <pkg>，不要用全局 pip。"
+    },
+    "commit": {
+      "enabled": true,
+      "types": [
+        "feat",
+        "fix",
+        "docs",
+        "style",
+        "refactor",
+        "perf",
+        "test",
+        "build",
+        "ci",
+        "chore",
+        "revert"
+      ],
+      "requireEnglish": true,
+      "message": "git commit message 必须是英文，并符合 Conventional Commits 1.0.0：type(scope): subject，type 取 feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert，subject 用祈使语气、小写开头、结尾不加句号。",
+      "nonEnglishMessage": " 这次的消息含有非英文字符。",
+      "formatMessage": " 这次的主题行不符合格式："
+    }
+  }
+}
